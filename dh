@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Coding Site</title>
+  <style>
+    body { font-family: sans-serif; display: flex; gap: 20px; }
+    textarea { width: 50%; height: 90vh; }
+    iframe { width: 50%; height: 90vh; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <textarea id="code"><h1>Hello World!</h1></textarea>
+  <iframe id="preview"></iframe>
+
+  <script>
+    const codeBox = document.getElementById("code");
+    const preview = document.getElementById("preview");
+
+    function runCode() {
+      preview.srcdoc = codeBox.value;
+    }
+
+    codeBox.addEventListener("input", runCode);
+    runCode(); // Run once on load
+  </script>
+</body>
+</html>
